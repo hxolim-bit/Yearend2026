@@ -6,22 +6,29 @@
   <title>2027 HAPPY NEW YEAR!</title>
   <meta property="og:title" content="2027 HAPPY NEW YEAR!" />
   <meta property="og:description" content="누르는 사람은 새해 복 많이 받음 !" />
-  <!-- 삐뚤삐뚤한 손글씨 폰트 & 깔끔한 영문 폰트 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Pretendard:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&family=Pretendard:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: "LeeSeoyun";
+      src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff") format("woff");
+      font-weight: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg-top: #1a1025;
       --bg-mid: #10172b;
       --bg-bottom: #0b0e18;
       --gold: #fcd34d;
       --gold-soft: #fde68a;
-      --red-main: #c81e3a;
-      --red-dark: #9e142c;
-      --red-flap: #dc2645;
+      --red-light: #e0314b;
+      --red-main: #c71d38;
+      --red-dark: #9c1329;
       --paper: #fffaf0;
       --ink: #2c2420;
+      --handwriting: "LeeSeoyun", "Nanum Pen Script", "Gaegu", cursive;
     }
 
     * { box-sizing: border-box; }
@@ -33,10 +40,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 20px 36px;
+      padding: 28px 20px 44px;
       background:
         radial-gradient(circle at 50% 0%, rgba(252, 211, 77, 0.14), transparent 45%),
-        radial-gradient(circle at 50% 35%, rgba(220, 38, 69, 0.16), transparent 55%),
+        radial-gradient(circle at 50% 38%, rgba(220, 38, 69, 0.16), transparent 55%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
       color: #f8fafc;
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
@@ -55,13 +62,12 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    /* 상단 소제목 */
     .header {
       margin-bottom: 34px;
     }
@@ -82,168 +88,104 @@
       text-shadow: 0 2px 18px rgba(252, 211, 77, 0.45);
     }
 
-    /* 편지봉투 영역 */
+    /* 레퍼런스 비율의 레드 톤 편지봉투 */
     .envelope-wrap {
       position: relative;
-      width: 310px;
-      height: 215px;
+      width: 326px;
+      height: 196px;
       cursor: pointer;
-      perspective: 1000px;
+      perspective: 1100px;
       -webkit-tap-highlight-color: transparent;
-      margin-top: 8px;
+      margin-top: 6px;
       transition: transform 0.35s ease;
     }
     .envelope-wrap:active {
-      transform: scale(0.98);
-    }
-    /* 편지가 열릴 때 위쪽 공간 확보 */
-    .envelope-wrap.open {
-      margin-top: 150px;
-      transition: margin-top 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(0.97);
     }
 
-    /* 봉투 뒷면 */
     .env-back {
       position: absolute;
       inset: 0;
-      background: var(--red-dark);
-      border-radius: 14px;
-      box-shadow:
-        0 20px 45px rgba(0, 0, 0, 0.55),
-        0 0 28px rgba(220, 38, 69, 0.28);
-    }
-
-    /* 편지지 */
-    .letter {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      height: 185px;
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          var(--paper) 0px,
-          var(--paper) 31px,
-          rgba(220, 38, 69, 0.12) 32px
-        );
       border-radius: 10px;
-      padding: 20px 18px 18px;
-      color: var(--ink);
-      text-align: left;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-      transform: translateY(0) scale(0.96);
-      opacity: 0;
-      z-index: 2;
-      overflow: hidden;
-      transition:
-        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.35s ease;
+      background: linear-gradient(160deg, var(--red-main), var(--red-dark));
+      box-shadow:
+        0 22px 46px rgba(0, 0, 0, 0.58),
+        0 0 26px rgba(224, 49, 75, 0.24);
     }
 
-    .envelope-wrap.open .letter {
-      opacity: 1;
-      height: 315px;
-      transform: translateY(-135px) scale(1.03) rotate(-0.8deg);
-      z-index: 5;
-      overflow-y: auto;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .letter-text {
-      font-family: "Nanum Pen Script", cursive;
-      font-size: 24px;
-      line-height: 1.48;
-      letter-spacing: 0.01em;
-      white-space: pre-line;
-      transform: rotate(-0.6deg);
-      color: #2f2321;
-    }
-    .letter-text .greeting {
-      display: block;
-      font-size: 26px;
-      color: #b91c3a;
-      margin-bottom: 6px;
-    }
-
-    /* 봉투 앞면(삼각형 포켓) */
     .env-front {
       position: absolute;
       inset: 0;
       z-index: 3;
       pointer-events: none;
-      border-radius: 14px;
+      border-radius: 10px;
       overflow: hidden;
     }
     .env-front::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #d1223f 0%, var(--red-main) 50%, #ad1730 100%);
-      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+      background: linear-gradient(155deg, #d82843 0%, var(--red-main) 58%, #9e1229 100%);
+      clip-path: polygon(0 0, 56% 58%, 100% 0, 100% 100%, 0 100%);
+      filter: drop-shadow(0 -2px 6px rgba(0, 0, 0, 0.16));
     }
     .env-front::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.12);
-      clip-path: polygon(0 100%, 50% 50%, 100% 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.14));
+      clip-path: polygon(0 100%, 56% 53%, 100% 100%);
     }
 
-    /* 봉투 뚜껑 */
     .env-flap {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 122px;
-      background: linear-gradient(180deg, #e12c4b 0%, var(--red-flap) 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      height: 114px;
+      background: linear-gradient(180deg, var(--red-light) 0%, var(--red-main) 100%);
+      clip-path: polygon(0 0, 100% 0, 56% 100%);
       transform-origin: top center;
       transform: rotateX(0deg);
-      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.25s;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.2s;
       z-index: 4;
-      border-top-left-radius: 14px;
-      border-top-right-radius: 14px;
-      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.24));
     }
-    .envelope-wrap.open .env-flap {
+    .envelope-wrap.opening .env-flap {
       transform: rotateX(180deg);
       z-index: 1;
     }
 
-    /* 금빛 스티커(실링 왁스 느낌) */
     .seal {
       position: absolute;
-      top: 96px;
-      left: 50%;
+      top: 90px;
+      left: 56%;
       transform: translateX(-50%);
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b 70%, #b45309 100%);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), 0 0 14px rgba(252, 211, 77, 0.45);
       display: grid;
       place-items: center;
-      font-size: 18px;
+      font-size: 17px;
       z-index: 6;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .envelope-wrap.open .seal {
+    .envelope-wrap.opening .seal {
       opacity: 0;
       transform: translateX(-50%) scale(0.6);
       pointer-events: none;
     }
 
-    /* 봉투 아래 안내 문구 */
     .caption {
-      margin-top: 22px;
+      margin-top: 24px;
       font-size: 15px;
       font-weight: 600;
       color: var(--gold-soft);
       text-shadow: 0 0 12px rgba(252, 211, 77, 0.35);
-      letter-spacing: -0.01em;
     }
     .hint {
       margin-top: 6px;
@@ -251,23 +193,145 @@
       color: rgba(248, 250, 252, 0.65);
     }
 
-    /* 귀여운 양 일러스트 영역 */
-    .sheep-box {
-      margin-top: 20px;
-      width: 118px;
-      animation: float 3.2s ease-in-out infinite;
+    /* 스티커 레퍼런스 기반 양 3마리 */
+    .sheep-trio {
+      margin-top: 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
     }
-    .sheep-box svg,
-    .sheep-box img {
+    .sheep-sticker {
+      width: 96px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.42));
+      animation: bob 3.2s ease-in-out infinite;
+    }
+    .sheep-sticker:nth-child(2) {
+      width: 108px;
+      animation-delay: -1.1s;
+    }
+    .sheep-sticker:nth-child(3) {
+      animation-delay: -2.2s;
+    }
+    .sheep-sticker svg {
       width: 100%;
       height: auto;
       display: block;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.38));
     }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    /* 편지봉투를 덮고 화면에 꽉 차게 꺼내지는 편지지 레이어 */
+    .letter-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(7, 9, 18, 0.84);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .letter-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .letter-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: min(92dvh, 840px);
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          var(--paper) 0px,
+          var(--paper) 34px,
+          rgba(199, 29, 56, 0.12) 35px
+        );
+      border-radius: 18px;
+      padding: 28px 22px 26px;
+      color: var(--ink);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      border: 2px solid rgba(252, 211, 77, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow-y: auto;
+      transform: translateY(100vh) scale(0.82);
+      transition: transform 0.55s cubic-bezier(0.2, 0.95, 0.25, 1);
+    }
+    .letter-overlay.open .letter-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px dashed rgba(156, 19, 41, 0.25);
+      padding-bottom: 10px;
+    }
+    .letter-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--red-main);
+      letter-spacing: 0.08em;
+    }
+    .close-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--red-main);
+      cursor: pointer;
+    }
+
+    .letter-body {
+      font-family: var(--handwriting);
+      font-size: clamp(23px, 5.8vw, 29px);
+      line-height: 1.52;
+      text-align: center;
+      white-space: pre-line;
+      color: #2c211f;
+      transform: rotate(-0.5deg);
+      margin: auto 0;
+    }
+    .letter-greeting {
+      display: block;
+      font-size: clamp(25px, 6.2vw, 32px);
+      color: var(--red-main);
+      margin-bottom: 10px;
+    }
+
+    .letter-meme {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(156, 19, 41, 0.25);
+      background: #141414;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+    .letter-meme img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
     }
   </style>
 </head>
@@ -280,19 +344,8 @@
       <h1 class="title">HAPPY NEW YEAR!</h1>
     </header>
 
-    <!-- 레드톤 편지봉투 -->
     <div id="envelope" class="envelope-wrap" role="button" tabindex="0" aria-label="연말 편지 열기">
       <div class="env-back"></div>
-
-      <!-- 펼쳐지는 편지지 -->
-      <article class="letter" aria-live="polite">
-        <div class="letter-text">
-          <span class="greeting">2026 효리미의 소중한 친구들에게 !</span>올 해도 함께 해주시어 넘치게 행복한 한해여써요
-내년에도 저랑 가티 놀아요 ❤️
-(연락 자주 할게요.. 진짜. 진심)
-건강이 최고! 건강하고 행복함씨다 🤍</div>
-      </article>
-
       <div class="env-front"></div>
       <div class="env-flap"></div>
       <div class="seal" aria-hidden="true">❤️</div>
@@ -301,64 +354,136 @@
     <div class="caption">누르는 사람은 새해 복 많이 받음 !</div>
     <div id="hint" class="hint">(봉투를 터치해 보세요)</div>
 
-    <!-- 귀여운 양 그림 (원하는 사진 파일이 있다면 svg 대신 <img src="./sheep.png" alt="귀여운 양"> 로 바꾸세요) -->
-    <div class="sheep-box" aria-label="귀여운 양 그림">
-      <svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
-        <!-- 다리 -->
-        <rect x="52" y="102" width="12" height="24" rx="6" fill="#3b2f2f" />
-        <rect x="96" y="102" width="12" height="24" rx="6" fill="#3b2f2f" />
-        <!-- 몽실몽실 몸통 -->
-        <circle cx="52" cy="76" r="24" fill="#fffdf7" />
-        <circle cx="80" cy="60" r="28" fill="#fffdf7" />
-        <circle cx="108" cy="76" r="24" fill="#fffdf7" />
-        <circle cx="64" cy="92" r="24" fill="#fffdf7" />
-        <circle cx="96" cy="92" r="24" fill="#fffdf7" />
-        <!-- 귀 -->
-        <ellipse cx="48" cy="66" rx="14" ry="8" transform="rotate(-25 48 66)" fill="#4a3b3b" />
-        <ellipse cx="112" cy="66" rx="14" ry="8" transform="rotate(25 112 66)" fill="#4a3b3b" />
-        <!-- 얼굴 -->
-        <ellipse cx="80" cy="74" rx="28" ry="24" fill="#4a3b3b" />
-        <!-- 머리 위 털 -->
-        <circle cx="68" cy="52" r="10" fill="#fffdf7" />
-        <circle cx="80" cy="49" r="11" fill="#fffdf7" />
-        <circle cx="92" cy="52" r="10" fill="#fffdf7" />
-        <!-- 눈 -->
-        <circle cx="69" cy="72" r="4" fill="#ffffff" />
-        <circle cx="91" cy="72" r="4" fill="#ffffff" />
-        <circle cx="69" cy="72" r="2.2" fill="#1f1a1a" />
-        <circle cx="91" cy="72" r="2.2" fill="#1f1a1a" />
-        <!-- 볼터치 -->
-        <ellipse cx="62" cy="80" rx="5" ry="3" fill="#fda4af" opacity="0.7" />
-        <ellipse cx="98" cy="80" rx="5" ry="3" fill="#fda4af" opacity="0.7" />
-        <!-- 코와 입 -->
-        <path d="M77 80 Q80 83 83 80" stroke="#fce7f3" stroke-width="2.2" fill="none" stroke-linecap="round" />
-        <path d="M80 81.5 L80 86 M76 86 Q80 89 84 86" stroke="#fce7f3" stroke-width="2" fill="none" stroke-linecap="round" />
-        <!-- 작은 빨간 리본 -->
-        <circle cx="80" cy="101" r="4.5" fill="#f59e0b" />
-        <path d="M76 101 L65 95 L67 107 Z" fill="#dc2645" />
-        <path d="M84 101 L95 95 L93 107 Z" fill="#dc2645" />
-      </svg>
-    </div>
+    <section class="sheep-trio" aria-label="2027 양 스티커 3마리">
+      <!-- 양 1 -->
+      <div class="sheep-sticker">
+        <svg viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="108" width="84" height="28" rx="10" fill="#7c9a5e" stroke="#fff7eb" stroke-width="4" />
+          <text x="70" y="128" text-anchor="middle" fill="#fff7eb" font-family="Gaegu, cursive" font-size="20" font-weight="700">2027</text>
+          <path d="M35 42 Q20 26 24 48 Q27 64 42 58" fill="#d98a4e" stroke="#fff7eb" stroke-width="3" />
+          <path d="M105 42 Q120 26 116 48 Q113 64 98 58" fill="#d98a4e" stroke="#fff7eb" stroke-width="3" />
+          <circle cx="42" cy="64" r="22" fill="#df5c6c" stroke="#fff7eb" stroke-width="4" />
+          <circle cx="98" cy="64" r="22" fill="#df5c6c" stroke="#fff7eb" stroke-width="4" />
+          <circle cx="70" cy="40" r="24" fill="#df5c6c" stroke="#fff7eb" stroke-width="4" />
+          <circle cx="52" cy="92" r="20" fill="#df5c6c" stroke="#fff7eb" stroke-width="4" />
+          <circle cx="88" cy="92" r="20" fill="#df5c6c" stroke="#fff7eb" stroke-width="4" />
+          <ellipse cx="70" cy="76" rx="28" ry="24" fill="#fff8f0" />
+          <circle cx="59" cy="74" r="3.6" fill="#2b1e1d" />
+          <circle cx="81" cy="74" r="3.6" fill="#2b1e1d" />
+          <ellipse cx="52" cy="81" rx="5" ry="3" fill="#f59aa8" opacity="0.7" />
+          <ellipse cx="88" cy="81" rx="5" ry="3" fill="#f59aa8" opacity="0.7" />
+          <circle cx="70" cy="81" r="2.6" fill="#2b1e1d" />
+          <path d="M66 86 Q70 90 74 86" stroke="#2b1e1d" stroke-width="2.3" fill="none" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- 양 2 -->
+      <div class="sheep-sticker">
+        <svg viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="26" y="108" width="88" height="28" rx="10" fill="#f2b84b" stroke="#fff7eb" stroke-width="4" />
+          <text x="70" y="128" text-anchor="middle" fill="#5b3416" font-family="Gaegu, cursive" font-size="20" font-weight="700">2027</text>
+          <path d="M35 42 Q20 26 24 48 Q27 64 42 58" fill="#d98a4e" stroke="#fff7eb" stroke-width="3" />
+          <path d="M105 42 Q120 26 116 48 Q113 64 98 58" fill="#d98a4e" stroke="#fff7eb" stroke-width="3" />
+          <circle cx="42" cy="64" r="22" fill="#d94e61" stroke="#fff7eb" stroke-width="4" />
+          <circle cx="98" cy="64" r="22" fill="#d94e61" stroke="#fff7eb" stroke-width="4" />
+          <circle cx="70" cy="40" r="24" fill="#d94e61" stroke="#fff7eb" stroke-width="4" />
+          <circle cx="52" cy="92" r="20" fill="#d94e61" stroke="#fff7eb" stroke-width="4" />
+          <circle cx="88" cy="92" r="20" fill="#d94e61" stroke="#fff7eb" stroke-width="4" />
+          <ellipse cx="70" cy="76" rx="28" ry="24" fill="#fff8f0" />
+          <circle cx="59" cy="74" r="3.6" fill="#2b1e1d" />
+          <circle cx="81" cy="74" r="3.6" fill="#2b1e1d" />
+          <ellipse cx="52" cy="81" rx="5" ry="3" fill="#f59aa8" opacity="0.7" />
+          <ellipse cx="88" cy="81" rx="5" ry="3" fill="#f59aa8" opacity="0.7" />
+          <circle cx="70" cy="81" r="2.6" fill="#2b1e1d" />
+          <path d="M65 86 Q70 91 75 86" stroke="#2b1e1d" stroke-width="2.3" fill="none" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- 양 3 -->
+      <div class="sheep-sticker">
+        <svg viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="22" y="108" width="96" height="28" rx="10" fill="#9fb0d8" stroke="#fff7eb" stroke-width="4" />
+          <text x="70" y="128" text-anchor="middle" fill="#fff7eb" font-family="Gaegu, cursive" font-size="18" font-weight="700">new year</text>
+          <path d="M35 42 Q20 26 24 48 Q27 64 42 58" fill="#d98a4e" stroke="#fff7eb" stroke-width="3" />
+          <path d="M105 42 Q120 26 116 48 Q113 64 98 58" fill="#d98a4e" stroke="#fff7eb" stroke-width="3" />
+          <circle cx="42" cy="64" r="22" fill="#df5c6c" stroke="#fff7eb" stroke-width="4" />
+          <circle cx="98" cy="64" r="22" fill="#df5c6c" stroke="#fff7eb" stroke-width="4" />
+          <circle cx="70" cy="40" r="24" fill="#df5c6c" stroke="#fff7eb" stroke-width="4" />
+          <circle cx="52" cy="92" r="20" fill="#df5c6c" stroke="#fff7eb" stroke-width="4" />
+          <circle cx="88" cy="92" r="20" fill="#df5c6c" stroke="#fff7eb" stroke-width="4" />
+          <ellipse cx="70" cy="76" rx="28" ry="24" fill="#fff8f0" />
+          <circle cx="59" cy="74" r="3.6" fill="#2b1e1d" />
+          <circle cx="81" cy="74" r="3.6" fill="#2b1e1d" />
+          <ellipse cx="52" cy="81" rx="5" ry="3" fill="#f59aa8" opacity="0.7" />
+          <ellipse cx="88" cy="81" rx="5" ry="3" fill="#f59aa8" opacity="0.7" />
+          <circle cx="70" cy="81" r="2.6" fill="#2b1e1d" />
+          <path d="M66 86 Q70 90 74 86" stroke="#2b1e1d" stroke-width="2.3" fill="none" stroke-linecap="round" />
+        </svg>
+      </div>
+    </section>
   </main>
+
+  <!-- 전체화면 편지지 -->
+  <div id="letterOverlay" class="letter-overlay" role="dialog" aria-modal="true" aria-label="연말 편지 내용">
+    <article class="letter-sheet">
+      <div class="letter-top-bar">
+        <span class="letter-badge">2027 LETTER</span>
+        <button id="closeBtn" class="close-btn" type="button">닫기</button>
+      </div>
+
+      <div class="letter-body">
+        <span class="letter-greeting">2026 효리미의 소중한 친구들에게 !</span>올 해도 함께 해주시어 넘치게 행복한 한해여써요
+내년에도 저랑 가티 놀아요 ❤️
+(연락 자주 할게요.. 진짜. 진심)
+건강이 최고! 건강하고 행복함씨다 🤍
+      </div>
+
+      <div class="letter-meme">
+        <img src="./meme.jpg" alt="복 많이 받으십시오~와!" onerror="this.parentElement.style.display='none'" />
+      </div>
+    </article>
+  </div>
 
   <script>
     const envelope = document.getElementById("envelope");
+    const overlay = document.getElementById("letterOverlay");
+    const closeBtn = document.getElementById("closeBtn");
     const hint = document.getElementById("hint");
+    let openTimer = null;
 
-    function toggleEnvelope() {
-      const isOpen = envelope.classList.toggle("open");
-      hint.textContent = isOpen ? "(다시 누르면 봉투가 닫혀요)" : "(봉투를 터치해 보세요)";
+    function openLetter() {
+      clearTimeout(openTimer);
+      envelope.classList.add("opening");
+      hint.textContent = "(편지를 여는 중...)";
+      openTimer = setTimeout(() => {
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }, 360);
     }
 
-    envelope.addEventListener("click", toggleEnvelope);
+    function closeLetter() {
+      clearTimeout(openTimer);
+      overlay.classList.remove("open");
+      document.body.style.overflow = "";
+      setTimeout(() => {
+        envelope.classList.remove("opening");
+        hint.textContent = "(봉투를 터치해 보세요)";
+      }, 280);
+    }
+
+    envelope.addEventListener("click", openLetter);
     envelope.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        toggleEnvelope();
+        openLetter();
       }
     });
+    closeBtn.addEventListener("click", closeLetter);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeLetter();
+    });
 
-    // 기존 눈 내리는 배경 유지
+    // 눈 내리는 배경 유지
     const canvas = document.getElementById("snow");
     const ctx = canvas.getContext("2d");
     let flakes = [];
