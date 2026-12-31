@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 연말인사</title>
+  <meta property="og:title" content="올해도 고마웠어, 2026 연말인사" />
+  <meta property="og:description" content="잠깐 들러서 메시지 확인해 줘." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #1e293b, var(--bg));
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      overflow-x: hidden;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      background: var(--accent);
+      cursor: pointer;
+    }
+    .secret {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fef3c7;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .secret.show { display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <main class="card">
+    <div class="badge">2026 → 2027</div>
+    <h1>올해 내 곁에 있어 줘서 고마워</h1>
+    <p>바쁘게 흘러간 한 해였는데,
+    연락 한 번 더 건네고 웃어 준 덕분에 버틸 수 있었어.
+    새해에도 건강하고 자주 보자.</p>
+    <button id="openBtn" type="button">답장 카드 펼치기</button>
+    <div id="secret" class="secret">
+      내년엔 일정 꼭 맞춰서 맛있는 거 먹자.<br />
+      새해 복 많이 받아!
+    </div>
+  </main>
+
+  <script>
+    const btn = document.getElementById("openBtn");
+    const secret = document.getElementById("secret");
+    btn.addEventListener("click", () => {
+      secret.classList.toggle("show");
+      btn.textContent = secret.classList.contains("show") ? "카드 접기" : "답장 카드 펼치기";
+    });
+
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+
+    function resize() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      flakes = Array.from({ length: 45 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 1,
+        s: Math.random() * 0.9 + 0.4
+      }));
+    }
+    addEventListener("resize", resize);
+    resize();
+
+    (function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+        f.y += f.s;
+        if (f.y > canvas.height) {
+          f.y = -5;
+          f.x = Math.random() * canvas.width;
+        }
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
